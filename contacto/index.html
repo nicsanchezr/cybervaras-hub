@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto y exclusión del escáner · CyberVaras</title>
+  <meta name="description" content="Identificación del escáner pqscan de CyberVaras, qué tráfico genera y cómo pedir exclusión de las mediciones.">
+  <meta property="og:title" content="Contacto y exclusión del escáner · CyberVaras">
+  <meta property="og:url" content="https://cybervaras.xyz/contacto/">
+  <link rel="preload" href="/assets/fonts/press-start-2p-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="paper">
+  <div class="topbar"><div class="topbar-in">
+    <a class="brand" href="/">CYBERVARAS</a>
+    <nav aria-label="Principal">
+      <a href="/#misiones">Misiones</a>
+      <a href="/investigacion/">Investigación</a>
+      <a href="/contacto/" aria-current="page">Contacto</a>
+    </nav>
+  </div></div>
+
+  <main class="container narrow prose">
+    <p class="kicker">// CONTACTO</p>
+    <h2>Escáner pqscan: identificación y exclusión</h2>
+    <p class="lead">Si llegaste aquí desde los registros (logs) de tu servidor, esta página explica quién genera ese tráfico, qué hace exactamente y cómo pedir que tu sitio quede fuera de las mediciones.</p>
+
+    <h3>Quién y para qué</h3>
+    <p>El escáner <code>pqscan</code> es parte de una investigación académica independiente de <b>Nicolás Sánchez R.</b> (CyberVaras) sobre la adopción de criptografía post-cuántica en TLS en Chile y Latinoamérica. No es un escaneo de vulnerabilidades ni tiene fines comerciales.</p>
+
+    <h3>Cómo se identifica</h3>
+    <p>Las peticiones HTTP llevan este <i>User-Agent</i>:</p>
+    <pre class="code">pqscan/1.0.0 (medicion academica TLS post-cuantico; contacto: https://cybervaras.xyz)</pre>
+
+    <h3>Qué tráfico genera, por sitio</h3>
+    <ul>
+      <li>Consultas DNS (registros A/AAAA y CNAME) del nombre de host.</li>
+      <li>Hasta tres <i>handshakes</i> TLS al puerto 443, cada uno ofreciendo un conjunto distinto de algoritmos de intercambio de claves (post-cuántico híbrido, X25519 clásico y TLS 1.0–1.2). No se envían datos de aplicación en esas conexiones.</li>
+      <li>Una sola petición <code>GET /</code> que lee únicamente el código de estado y las cabeceras; el cuerpo de la página no se descarga.</li>
+    </ul>
+    <p>No se inician sesiones, no se rastrean enlaces, no se prueban vulnerabilidades ni se envían cargas útiles. El ritmo es bajo: como máximo 10 sitios nuevos por segundo en total y 20 conexiones en paralelo, de modo que a un mismo sitio le llegan unas pocas conexiones espaciadas. Las direcciones IP de origen pueden variar entre mediciones.</p>
+
+    <h3>Pedir exclusión (opt-out)</h3>
+    <p>Escribe indicando el dominio o los dominios que quieres excluir. Se quitarán de las próximas mediciones y de los datos que se publiquen a nivel de sitio.</p>
+    <div class="note">
+      Correo: <a id="mail-link" href="#" data-u="nsanrod" data-d="gmail.com" data-s="Exclusión de pqscan (CyberVaras)">escríbeme</a><br>
+      Incluye en el mensaje el dominio y, si puedes, una línea de tus registros con la fecha y hora (UTC).
+    </div>
+
+    <h3>Contacto general</h3>
+    <p>Para consultas sobre la investigación, colaboración o correcciones: el mismo correo, o <a href="https://www.linkedin.com/in/nsanrod/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  </main>
+
+  <footer>
+    <p><a href="/">Inicio</a><a href="/investigacion/">Investigación</a><a href="https://github.com/nicsanchezr" target="_blank" rel="noopener">GitHub</a></p><br>
+    <p>&copy; 2026 CyberVaras.xyz</p>
+  </footer>
+  <script src="/assets/site.js"></script>
+</body>
+</html>
