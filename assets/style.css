@@ -97,3 +97,27 @@ footer a { color: #00ff41; margin: 0 10px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; } .typewriter { animation: none; } .card, .btn { transition: none; }
 }
+
+/* ---- articulo ---- */
+.art h1.art-title { text-transform: none; text-shadow: none; font-weight: 700; font-family: var(--sans); font-size: 2.05rem; line-height: 1.25; margin: 4px 0 14px; color: var(--text); letter-spacing: -.01em; }
+.art h2 { margin-top: 44px; }
+.art h3 { margin-top: 30px; text-transform: none; }
+.art .byline { color: var(--muted); font-size: .95rem; margin-bottom: 26px; }
+.art p, .art ul { max-width: 70ch; margin-bottom: 1.1rem; }
+.art ul { padding-left: 1.4rem; } .art li { margin-bottom: .45rem; }
+.art .summary { border: 2px solid var(--accent); background: var(--panel); padding: 18px 22px 8px; margin: 0 0 8px; }
+.art .summary h3 { margin-top: 0; }
+.art details { margin: 10px 0 18px; } .art summary { cursor: pointer; color: var(--dim); font-size: .95rem; }
+.segbar { display: flex; gap: 2px; height: 26px; margin: 10px 0 10px; }
+.segbar .seg { display: block; height: 100%; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 0 !important; margin: 0 0 14px !important; font-size: .95rem; }
+.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.hb { display: grid; grid-template-columns: 170px 1fr 150px; align-items: center; gap: 12px; margin: 8px 0; }
+.hb-t { background: #e3e9ef; height: 18px; } .hb-t span { display: block; height: 100%; }
+.hb-v { font-weight: 700; } .hb-v small { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; }
+.tw { overflow-x: auto; margin: 14px 0 20px; }
+table.data { border-collapse: collapse; width: 100%; font-size: .92rem; background: var(--panel); }
+table.data th, table.data td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+table.data th { background: #eef2f6; font-weight: 700; }
+table.data code { font-size: .78rem; word-break: break-all; }
+@media (max-width: 640px) { .hb { grid-template-columns: 1fr; gap: 4px; } .art h1.art-title { font-size: 1.6rem; } }
